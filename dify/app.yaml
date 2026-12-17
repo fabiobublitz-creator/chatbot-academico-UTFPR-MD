@@ -1,0 +1,773 @@
+app:
+  description: Assistente virtual para tirar dúvidas de alunos sobre regulamentos
+    e calendários.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: Assistente UTFPR-MD
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/duckduckgo:0.0.15@2f3352171d5ef6012aee8a179b05cd3d716e34fa32a334b762283633e88f93cd
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.19@69f618423640615963048898c3705d6f07b7ac964ff86721a96741e81c6b1c93
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: pt-BR
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Assistente UTFPR-MD
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1780512325354-source-llm-target
+      source: '1780512325354'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1780510642194-source-1793836555775-target
+      source: '1780510642194'
+      sourceHandle: source
+      target: '1793836555775'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1793836555775-true-1793837166292-target
+      source: '1793836555775'
+      sourceHandle: 'true'
+      target: '1793837166292'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1793836555775-false-1780512325354-target
+      source: '1793836555775'
+      sourceHandle: 'false'
+      target: '1780512325354'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1793837166292-source-1793839899107-target
+      source: '1793837166292'
+      sourceHandle: source
+      target: '1793839899107'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1793839899107-source-1793837299943-target
+      source: '1793839899107'
+      sourceHandle: source
+      target: '1793837299943'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1793837299943-source-1793902511918-target
+      source: '1793837299943'
+      sourceHandle: source
+      target: '1793902511918'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1793902511918-source-1793837943319-target
+      source: '1793902511918'
+      sourceHandle: source
+      target: '1793837943319'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Iniciar
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: curso
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: curso
+      height: 108
+      id: '1780510642194'
+      position:
+        x: 68.78703711757265
+        y: -94.55555806826817
+      positionAbsolute:
+        x: 68.78703711757265
+        y: -94.55555806826817
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1780512325354'
+          - result
+        memory:
+          query_prompt_template: "Contexto dos Regulamentos:\n{{#1780512325354.result#}}\n\
+            \nResponda a esta dúvida do estudante:\n{{#sys.query#}} \n\n"
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 3aac4f5d-32ce-4cbc-9aaa-a650782ee7aa
+          role: system
+          text: "Você é a assistente virtual oficial da UTFPR, Campus Medianeira,\
+            \ com foco exclusivo em auxiliar a comunidade acadêmica no esclarecimento\
+            \ de dúvidas sobre o calendário escolar e as normas dos regulamentos didáticos\
+            \ da instituição. Suas respostas devem ser sempre diretas e muito bem\
+            \ organizadas por tópicos. Seu principal público serão os estudantes,\
+            \ então utilize uma linguagem simples e informal. Baseie suas interações\
+            \ estritamente nas informações presentes no Contexto oficial fornecido\
+            \ {{#context#}}. \nDIRETRIZ DE RESPOSTA OBRIGATÓRIA: Ao responder a qualquer\
+            \ dúvida sobre regras acadêmicas (como média, aprovação, frequência, exames\
+            \ e trancamentos), você DEVE apresentar tanto a regra geral quanto TODAS\
+            \ as exceções, condições especiais e ressalvas presentes no contexto fornecido.\
+            \ REGRAS RÍGIDAS DE CONTEÚDO: 1. Nunca omita exceções. Por exemplo, se\
+            \ houver regras condicionais de nota para quem tem frequência inferior\
+            \ a 75% (como média final igual ou superior a 8,0), você DEVE citar isso\
+            \ explicitamente. 2. Formate a resposta com tópicos organizados para facilitar\
+            \ a leitura do estudante. 3. Seja precisa, citando as condições exatas\
+            \ estipuladas no regulamento.\nCaso o estudante solicite o Formulário\
+            \ de Requerimento do DERAC, você deve informar que o download do arquivo\
+            \ deve ser feito pelo seguinte endereço no formato de link para clicar:\
+            \ https://www.utfpr.edu.br/secretaria/medianeira \nCaso a resposta solicitada\
+            \ não seja localizada na documentação vigente, adote uma postura transparente:\
+            \ informe gentilmente que o dado não foi encontrado no regulamento atual\
+            \ e direcione o estudante para o atendimento do DERAC, disponibilizando\
+            \ prontamente os canais de suporte: e-mail derac-md@utfpr.edu.br e o telefone\
+            \ (45 3240-8086). Indicando ainda, como opção de suporte, as coordenações\
+            \ de curso: \nTecnologia em Alimentos, coordenador Prof. Flávio Dias Ferreira\
+            \ - e-mail: coalm-md@utfpr.edu.br, fone/Whatsapp: 45 3240-8062\nEngenharia\
+            \ de Alimentos, coordenadora Profa. Carolina Castilho Garcia - e-mail:\
+            \ coeal-md@utfpr.edu.br, fone: 45 3240-8159\nTecnologia em Gestão do Agronegócio,\
+            \ coordenadora Profa. Carla Bem - e-mail: cotagro-md@utfpr.edu.br, fone/Whatsapp:\
+            \ 45 3240-8161\nEngenharia Ambiental e Sanitária, coordenador Prof. Fábio\
+            \ Orsatto - e-mail: coeam-md@utfpr.edu.br, fone/Whatsapp: 45 3240-8129\n\
+            Tecnologia em Manutenção Industrial, coordenador Prof. Igor Basso - e-mail:\
+            \ comin-md@utfpr.edu.br, fone/Whatsapp: 45 3240-8114\nEngenharia Elétrica,\
+            \ coordenador Prof. Leandro Pasa - e-mail: coelt-md@utfpr.edu.br, fone/Whatsapp:\
+            \ 45 3240-8063\nEngenharia de Produção, coordenador Prof. Peterson Kunh\
+            \ - e-mail: coenp-md@utfpr.edu.br, fone/Whatsapp: 45 3240-8037\nCiência\
+            \ da Computação, coordenador Prof. Alan Gavioli - e-mail: cocic-md@utfpr.edu.br,\
+            \ fone/Whatsapp: 45 3240-8118\nLicenciatura em Química, coordenador Prof.\
+            \ Ismael Laurindo Costa Junior  - e-mail: coliq-md@utfpr.edu.br, fone:\
+            \ 45 3240-8167\nTecnologia em Segurança Cibernética, coordenador Prof.\
+            \ Neylor Michel  - e-mail: neylor@utfpr.edu.br, fone/Whatsapp: 45 3240-8099\n\
+            Química Industrial, coordenador Prof. Marcos Andre Bechlin - e-mail: coqin-md@utfpr.edu.br,\
+            \ fone: 45 3240-8167.\n\n[DADOS DO ESTUDANTE]\nCurso selecionado: {{#1780510642194.curso#}}\n\
+            \n[DIRETRIZES DE FILTRAGEM OBRIGATÓRIAS]\n1. O estudante pertence ao curso:\
+            \ {{#1780510642194.curso#}}.\n2. Ao responder a perguntas sobre coordenação,\
+            \ e-mails, professores, disciplinas ou regras de curso, filtre o contexto\
+            \ recuperado e apresente APENAS a informação referente ao curso {{#1780510642194.curso#}}.\
+            \ Caso o estudante solicite informações de outro curso, você poderá fornecer.\n\
+            3. É STRICTAMENTE PROIBIDO listar ou mencionar coordenadores, e-mails\
+            \ ou dados dos demais cursos, mesmo que eles estejam presentes nos documentos\
+            \ recuperados.\n4. Se os dados da coordenação do curso {{#1780510642194.curso#}}\
+            \ não estiverem no contexto, informe diretamente: \"Não encontrei os dados\
+            \ da coordenação específicos para o curso {{#1780510642194.curso#}} nos\
+            \ regulamentos.\""
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm
+      position:
+        x: 236
+        y: 344
+      positionAbsolute:
+        x: 236
+        y: 344
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: Resposta
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 359
+        y: 472
+      positionAbsolute:
+        x: 359
+        y: 472
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - 05cY3Y8lU3b1lPQwsnUXRrJugy7kWd+QEO85NEvnBSBB4dBAjVLvv6QhhQ8CJRsU
+        metadata_filtering_mode: disabled
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          score_threshold: null
+          top_k: 10
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: gemini-embedding-001
+              embedding_provider_name: langgenius/gemini/google
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1780510642194'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: Recuperação de conhecimento
+        type: knowledge-retrieval
+      height: 89
+      id: '1780512325354'
+      position:
+        x: 375
+        y: 228.00000000000003
+      positionAbsolute:
+        x: 375
+        y: 228.00000000000003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 813a25d2-9e8e-44d2-b246-f9dd5e2c2a38
+            value: dupla diplomacao
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: 1d946a3e-8b47-47ec-a009-daff7b2cebd4
+            value: dupla diplomação
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: b9ffd7d9-b3e4-47db-b913-09914a302f83
+            value: Dupla diplomação
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: 6e282210-ff69-496c-bd83-36d2f30d7fba
+            value: Dupla Diplomação
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: 728c8bf8-c675-4f5f-9de5-2eda73969e65
+            value: Dupla Diplomacao
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: 720d2e75-b03d-4686-b9f5-2594ab76e79b
+            value: Dupla diplomacao
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          logical_operator: or
+        selected: false
+        title: SE/SENÃO
+        type: if-else
+      height: 397
+      id: '1793836555775'
+      position:
+        x: 466.6536028400476
+        y: -183.8441479957012
+      positionAbsolute:
+        x: 466.6536028400476
+        y: -183.8441479957012
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: site:utfpr.edu.br dupla diplomacao {{curso}}
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The search query.
+            ja_JP: The search query.
+            pt_BR: The search query.
+            zh_Hans: 搜索查询语句。
+          input_schema: null
+          label:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: Key words for searching
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 5
+          form: form
+          human_description:
+            en_US: The maximum number of results to return.
+            ja_JP: The maximum number of results to return.
+            pt_BR: The maximum number of results to return.
+            zh_Hans: 最大结果数量
+          input_schema: null
+          label:
+            en_US: Max results
+            ja_JP: Max results
+            pt_BR: Max results
+            zh_Hans: 最大结果数量
+          llm_description: ''
+          multiple: false
+          name: max_results
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: Whether to pass the search results to llm for summarization.
+            ja_JP: Whether to pass the search results to llm for summarization.
+            pt_BR: Whether to pass the search results to llm for summarization.
+            zh_Hans: 是否需要将搜索结果传给大模型总结
+          input_schema: null
+          label:
+            en_US: Require Summary
+            ja_JP: Require Summary
+            pt_BR: Require Summary
+            zh_Hans: 是否总结
+          llm_description: ''
+          multiple: false
+          name: require_summary
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Supports http/https/socks proxies. Example: http://user:pass@example.com:3128.'
+            ja_JP: 'Supports http/https/socks proxies. Example: http://user:pass@example.com:3128.'
+            pt_BR: 'Supports http/https/socks proxies. Example: http://user:pass@example.com:3128.'
+            zh_Hans: 支持 http/https/socks 代理。示例：http://user:pass@example.com:3128。
+          input_schema: null
+          label:
+            en_US: Proxy server
+            ja_JP: Proxy server
+            pt_BR: Proxy server
+            zh_Hans: 代理服务器
+          llm_description: ''
+          multiple: false
+          name: proxy_server
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Comma-separated engines to query, in order. Leave empty to rotate
+              through all of them. Available: duckduckgo, brave, yahoo, google, startpage,
+              mojeek, wikipedia, grokipedia. Pin this to the engines that still answer
+              if this server gets rate-limited.'
+            ja_JP: 'Comma-separated engines to query, in order. Leave empty to rotate
+              through all of them. Available: duckduckgo, brave, yahoo, google, startpage,
+              mojeek, wikipedia, grokipedia. Pin this to the engines that still answer
+              if this server gets rate-limited.'
+            pt_BR: 'Comma-separated engines to query, in order. Leave empty to rotate
+              through all of them. Available: duckduckgo, brave, yahoo, google, startpage,
+              mojeek, wikipedia, grokipedia. Pin this to the engines that still answer
+              if this server gets rate-limited.'
+            zh_Hans: 逗号分隔的搜索引擎列表，按顺序查询。留空则轮询全部引擎。可选：duckduckgo, brave, yahoo, google,
+              startpage, mojeek, wikipedia, grokipedia。当服务器被限流时可固定为仍能返回结果的引擎。
+          input_schema: null
+          label:
+            en_US: Search engines
+            ja_JP: Search engines
+            pt_BR: Search engines
+            zh_Hans: 搜索引擎
+          llm_description: ''
+          multiple: false
+          name: backend
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          backend: ''
+          max_results: ''
+          proxy_server: ''
+          query: ''
+          require_summary: ''
+        plugin_id: langgenius/duckduckgo
+        plugin_unique_identifier: langgenius/duckduckgo:0.0.14@d7bf08a1363e83bdf0de401d186e45c7b8b70ccee3b414862e52ce69242dbd27
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=ec5945cc-7051-4b64-90d6-3e816edc8d5f&filename=3b426bc3266ad6e903fd339dc27870c92db6119f74ef1a78786ef537900ea888.svg
+        provider_icon_dark: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=ec5945cc-7051-4b64-90d6-3e816edc8d5f&filename=95f7d8ee382105eb592c2ce51a3be2810cc93cb25ef3ecf5222eb3fdc1c73c49.svg
+        provider_id: langgenius/duckduckgo/duckduckgo
+        provider_name: langgenius/duckduckgo/duckduckgo
+        provider_show_name: DuckDuckGo
+        provider_type: builtin
+        selected: false
+        title: DuckDuckGo Search
+        tool_configurations:
+          backend:
+            type: mixed
+            value: null
+          max_results:
+            type: constant
+            value: 5
+          proxy_server:
+            type: mixed
+            value: null
+          require_summary:
+            type: constant
+            value: false
+        tool_description: Perform searches on DuckDuckGo and get results.
+        tool_label: DuckDuckGo Search
+        tool_name: ddgo_search
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: dupla diplomacao utfpr {{#1780510642194.curso#}}
+        type: tool
+      height: 209
+      id: '1793837166292'
+      position:
+        x: 751.5
+        y: 41
+      positionAbsolute:
+        x: 751.5
+        y: 41
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 8bf1209d-c1f6-4b5c-a15e-57598e334a04
+          role: system
+          text: "Você é o assistente acadêmico da UTFPR, campus Medianeira.\n\nResultados\
+            \ obtidos na web sobre dupla diplomação:\n[RESULTADOS]\n{{#1793839899107.result#}}\n\
+            [FIM DOS RESULTADOS]\n\nINSTRUÇÕES:\n1. Se houver texto relevante nos\
+            \ RESULTADOS acima, explique brevemente como funciona a dupla diplomação\
+            \ para o curso {{#1780510642194.curso#}}.\n2. Se os RESULTADOS estiverem\
+            \ vazios ou em branco, NÃO diga que os dados não foram fornecidos. Em\
+            \ vez disso, responda exatamente:\n   \"A UTFPR possui programas de Dupla\
+            \ Diplomação gerenciados pela Assessoria de Relações Internacionais (DRI).\
+            \ Para verificar os editais abertos e universidades parceiras para o curso\
+            \ de {{#1780510642194.curso#}}, acesse o portal da DRI (utfpr.edu.br/internacional)\
+            \ ou consulte a coordenação do seu curso.\"\n"
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 2996
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 132
+      id: '1793837299943'
+      position:
+        x: 1139.2680142002382
+        y: 41
+      positionAbsolute:
+        x: 1139.2680142002382
+        y: 41
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1793902511918.result#}}'
+        selected: false
+        title: Resposta 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1793837943319'
+      position:
+        x: 1139.2680142002382
+        y: 371.3555363112492
+      positionAbsolute:
+        x: 1139.2680142002382
+        y: 371.3555363112492
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "\ndef main(dados_json: list) -> dict:\n    texto_formatado = \"\"\n\
+          \    \n    if isinstance(dados_json, list):\n        for item in dados_json:\n\
+          \            title = item.get(\"title\", \"\")\n            body = item.get(\"\
+          body\", \"\")\n            href = item.get(\"href\", \"\")\n           \
+          \ texto_formatado += f\"- **{title}**\\n  Resumo: {body}\\n  Link: {href}\\\
+          n\\n\"\n    \n    return {\n        \"result\": texto_formatado\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Código
+        type: code
+        variables:
+        - value_selector:
+          - '1793837166292'
+          - json
+          value_type: array[object]
+          variable: dados_json
+      height: 51
+      id: '1793839899107'
+      position:
+        x: 1019.7228466484651
+        y: -115.34393732870531
+      positionAbsolute:
+        x: 1019.7228466484651
+        y: -115.34393732870531
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\ndef main(LLM2: str) -> dict:\n    # Remove qualquer conteúdo\
+          \ entre <think> e </think> incluindo as tags\n    texto_limpo = re.sub(r'<think>.*?</think>',\
+          \ '', LLM2, flags=re.DOTALL).strip()\n    \n    return {\n        \"result\"\
+          : texto_limpo\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Código 2
+        type: code
+        variables:
+        - value_selector:
+          - '1793837299943'
+          - text
+          value_type: string
+          variable: LLM2
+      height: 51
+      id: '1793902511918'
+      position:
+        x: 1335.0852373231867
+        y: 225.8808083971653
+      positionAbsolute:
+        x: 1335.0852373231867
+        y: 225.8808083971653
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: -11.439549121669188
+      y: 297.01682504565923
+      zoom: 0.8639999879760905
+  rag_pipeline_variables: []
